@@ -1,0 +1,23 @@
+name: VanilikaPuti
+version: '1.0.0'
+main: ru.vanilika.puti.VanilikaPuti
+api-version: '1.21'
+description: Путеводитель, награды, коды и донат Vanilika
+depend: [Vault]
+softdepend: [VanilikaQuest, VanilikaCrates, SettlementPlugin]
+commands:
+  puti:
+    description: Путеводитель по серверу
+    aliases: [путь, menu]
+  free:
+    description: Бесплатные награды
+  codes:
+    description: Секретные коды
+    usage: /codes <код>
+    aliases: [code]
+  donate:
+    description: Поддержать сервер
+permissions:
+  vanilikaputi.admin:
+    description: Создание кодов и перезагрузка
+    default: op

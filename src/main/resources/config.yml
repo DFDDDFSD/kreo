@@ -1,0 +1,107 @@
+# ===== VanilikaPuti =====
+donate:
+  url: "https://example.com"      # <<< СЮДА ВСТАВЬТЕ ССЫЛКУ НА САЙТ С ДОНАТОМ
+
+use-resource-pack: false          # true - свои иконки (игрокам нужен ресурспак VanilikaIcons)
+timezone: "Europe/Moscow"         # когда начинается новый день для ежедневной награды
+afk-seconds: 180                  # если игрок не крутит камерой столько секунд, время не идёт
+open-on-first-join: true          # открыть путеводитель новичку самому
+shift-f-opens-menu: true          # Shift + F открывает путеводитель
+
+# команды, которые запускают иконки (без /)
+commands:
+  quest: "quest"
+  crates: "crates"
+
+starter:
+  money: 10000
+  items: [IRON_PICKAXE:1, IRON_AXE:1, IRON_SWORD:1, SHIELD:1, COOKED_BEEF:32, TORCH:32, WHITE_BED:1]
+
+daily:
+  money: 5000                     # первый день
+  money-per-streak-day: 1000      # прибавка за каждый день подряд (до 7)
+  items: [BREAD:8, IRON_INGOT:4]
+  seventh-day-items: [DIAMOND:3]
+
+# награды за отыгранное время: всего ровно 1 250 000 за 1.5 часа
+playtime:
+  - {minutes: 5, money: 20000, items: [BREAD:16]}
+  - {minutes: 10, money: 25000, items: [TORCH:32, OAK_LOG:16]}
+  - {minutes: 15, money: 30000, items: [COAL:24]}
+  - {minutes: 20, money: 35000, items: [IRON_INGOT:8]}
+  - {minutes: 25, money: 40000, items: [COOKED_BEEF:16]}
+  - {minutes: 30, money: 50000, items: [IRON_INGOT:12, ARROW:32]}
+  - {minutes: 35, money: 55000, items: [GOLD_INGOT:8]}
+  - {minutes: 40, money: 60000, items: [REDSTONE:24, LAPIS_LAZULI:16]}
+  - {minutes: 45, money: 65000, items: [IRON_INGOT:16]}
+  - {minutes: 50, money: 70000, items: [EXPERIENCE_BOTTLE:12]}
+  - {minutes: 55, money: 75000, items: [DIAMOND:2]}
+  - {minutes: 60, money: 80000, items: [GOLDEN_CARROT:24, EMERALD:8]}
+  - {minutes: 65, money: 85000, items: [OBSIDIAN:10]}
+  - {minutes: 70, money: 90000, items: [ENDER_PEARL:4]}
+  - {minutes: 75, money: 100000, items: [DIAMOND:3]}
+  - {minutes: 80, money: 110000, items: [EXPERIENCE_BOTTLE:24]}
+  - {minutes: 85, money: 120000, items: [EMERALD:16, GOLDEN_APPLE:3]}
+  - {minutes: 90, money: 140000, items: [DIAMOND:8, GOLDEN_APPLE:4, NAME_TAG:1]}
+
+# плагин поселений: его команды покажутся в книге сами
+settlement-plugin: "SettlementPlugin"
+
+# страницы книг. Можно менять и дописывать, цвета через <...>
+settlement-pages:
+  - |-
+    <dark_purple><bold>Поселения</bold></dark_purple>
+
+    Поселение - это ваша команда игроков.
+
+    Сундуки можно открыть для всего поселения: откройте сундук и нажмите кнопку <light_purple>ПОСЕЛЕНИЕ</light_purple>.
+
+    Дальше - команды.
+
+guide-pages:
+  - |-
+    <gold><bold>Vanilika</bold></gold>
+    Что у нас есть:
+
+    1. Награды <click:run_command:'/free'><blue>/free</blue></click>
+    2. Задания <click:run_command:'/quest'><blue>/quest</blue></click>
+    3. Кейсы <click:run_command:'/crates'><blue>/crates</blue></click>
+    4. Поселения и защита сундуков
+    5. Участки на спавне
+
+    Листайте дальше
+  - |-
+    <dark_red><bold>Смерть</bold></dark_red>
+
+    Вещи попадают в сундук на 5 минут. Забрать можете только вы.
+
+    <click:run_command:'/vanilresi'><blue>/vanilresi</blue></click> - вернуться к нему.
+
+    <dark_green><bold>Очистка</bold></dark_green>
+    Предметы на земле удаляются раз в 5 минут.
+  - |-
+    <dark_blue><bold>Сундуки</bold></dark_blue>
+
+    Поставленный сундук сразу ваш.
+    Откройте его и выберите: только я, поселение или все.
+
+    Друзьям:
+    /lock trust ник
+  - |-
+    <dark_purple><bold>Спавн</bold></dark_purple>
+
+    Вокруг спавна строить нельзя.
+    <click:run_command:'/outzone'><blue>/outzone</blue></click> - выйти из зоны.
+
+    Участки: нажмите на сундук с надписью о продаже.
+    /spawreg trust ник
+  - |-
+    <gold><bold>Задания и кейсы</bold></gold>
+
+    Квесты идут сами, награды забирайте в <click:run_command:'/quest'><blue>/quest</blue></click>.
+
+    Бесплатный кейс раз в день:
+    <click:run_command:'/crates daily'><blue>/crates daily</blue></click>
+
+    Секретный код:
+    /codes КОД
